@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Light 3-stars in plane graphs of minimum face size five (Madaras)"
+  description: >-
+    A Lean 4 / Mathlib formalization of Theorem 1.1 of Madaras (2004), for finite simple graphs
+    with the combinatorial planarity (genus-zero rotation systems) of the registered entry
+    Kuratowski's theorem. In every plane map of a finite simple graph of minimum degree at least
+    three whose faces all have length at least five, some vertex x of degree three has three
+    distinct neighbours a, b, c with deg a = deg b = 3 and deg c ≤ 4 (light_star3); in particular
+    the star K1,3 is light, with degree sum at most 13. One statement. The proof is a discharging
+    argument on the rotation system with charges deg − 4 and ℓ − 4 in which every face gives each
+    corner at a 3-vertex a weight depending only on the degrees of the two neighbours along the
+    face, and vertices of degree at least five give 1/5 to each 3-neighbour; the local inequalities
+    are checked by decide in the kernel. This replaces the article's transfer of charge between
+    adjacent 3-vertices.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C10", "05C07"]
+
+sources:
+  - title: "On the structure of plane graphs of minimum face size 5"
+    authors:
+      - "Tomáš Madaras"
+    id: "doi:10.7151/dmgt.1239"
+    type: "paper"
+    location: "Discuss. Math. Graph Theory 24 (2004) 403–411: Theorem 1.1 and its proof (Section 2)."
+    relationship: "formalizes"
+    note: >-
+      Theorem 1.1 is formalized (the sharpness example is not; Corollary 1.2's upper bounds follow
+      directly). The statement is proved for plane maps with all faces of length at least five,
+      without the article's 3-connectedness. The proof is not the article's: the charges deg − 4
+      and ℓ − 4 are the same, but Rules 1–3 are replaced by two local rules (a face gives each corner
+      at a 3-vertex w(a, b), with w(3,3) = 1/5, w(3,4) = 1/4, w(3,5+) = 3/10, w(4,4) = 1/2,
+      w(4,5+) = 1/4, w(5+,5+) = 2/15, a, b the degrees of the neighbours along the face; a vertex of
+      degree at least five gives 1/5 to each 3-neighbour). No charge moves between 3-vertices, so the
+      argument only looks at the faces around each vertex. Theorem 1.3 and Corollary 1.4 are not
+      formalized. The formalization is by a different author; the article's author was not involved.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-01-000025 (jtraverso/lebesgue-light-stars @ 76c43b6)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency: the enumeration of the darts around a vertex, and through it the registered
+      entries Borodin's light triangles (PALOMAR-2026-11-01-000024, orbit lemmas) and Kotzig's light
+      edges (PALOMAR-2026-11-01-000023, the dart-level form of Euler's formula, face lengths, sums
+      over orbits).
+  - id: "PALOMAR-2026-10-15-000018 (jtraverso/kuratowski @ 696ec89)"
+    relationship: "builds-on"
+    note: >-
+      Through the Kotzig package. The definitions of planarity (numClasses to PlaneMap) are copied
+      verbatim from its Challenge, and its library supplies plane maps, the face permutation and
+      Euler's formula.
+
+status:
+  scope: >-
+    The statement is proved for every plane map, with all faces of length at least five, of a finite
+    simple graph of minimum degree at least three (on a nonempty vertex type). Known gaps relative to
+    the source: the sharpness example for the bounds 3 and 4, Theorem 1.3 and Corollary 1.4 are not
+    formalized; the Heffter–Edmonds–Ringel correspondence between genus-zero rotation systems and
+    sphere embeddings is not formalized (as in the Kuratowski entry).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Found the local discharging rules (by an exhaustive search over corner types), wrote the whole
+        Lean development (Madaras/), the Challenge/Solution pair and the packaging under the author's
+        direction. Checked with a local build, a comparison of the elaborated Challenge and Solution
+        statements and definitions (pp.all), and #print axioms (Lean v4.35.0-rc3, Mathlib
+        c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements and definitions in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    Graphs are Mathlib SimpleGraphs on a finite vertex type; degrees are Mathlib's degree. A plane
+    graph is a graph with a genus-zero rotation system (the registered Kuratowski entry's plane map)
+    rather than a topological embedding, and minimum face size five is stated as: no power
+    (rot * dartSymm)^k with 1 ≤ k ≤ 4 fixes a dart. The article's class G(3,5) consists of
+    3-connected plane graphs; neither connectivity nor 3-connectedness is assumed here, so faces are
+    the orbits of the face permutation. The star is stated as a vertex of degree three with three
+    distinct neighbours; the statement assumes a nonempty vertex type.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the statement and the definitions against the source. No independent human review of the
+    formalization has been performed.
+
+alignment:
+  namespace: "MadarasTheorem"
+  statements:
+    - {source: "Madaras 2004, Theorem 1.1", lean: "MadarasTheorem.light_star3", module: "MadarasChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.

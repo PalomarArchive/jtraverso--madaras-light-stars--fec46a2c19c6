@@ -1,0 +1,14 @@
+{
+  "challenge_module": "MadarasChallenge",
+  "solution_module": "MadarasSolution",
+  "theorem_names": [
+    "MadarasTheorem.light_star3"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
