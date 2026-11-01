@@ -12,14 +12,19 @@ public import Madaras.Main
 # Light 3-stars in plane graphs of minimum face size five (proofs)
 
 The definitions are copied verbatim from `MadarasChallenge.lean`. A plane map is sent to the plane
-map of the registered entry *Kuratowski's theorem* (`toLib`); the theorem is `Madaras.light_star3`,
-proved by discharging on the rotation system (`Madaras/Discharging.lean`).
+map of the registered entry *Kuratowski's theorem* (`toLib`); the theorems are
+`Madaras.light_star3` and `Madaras.light_pair`, proved by discharging on the rotation system
+(`Madaras/Discharging.lean`, `Madaras/Faces.lean`).
 
 
 **Madaras (2004), Theorem 1.1.** In every plane map of a finite simple graph of minimum degree at
 least three whose faces all have length at least five, some vertex `x` of degree three has three
 distinct neighbours `a, b, c` with `deg a = deg b = 3` and `deg c ≤ 4`
 (`MadarasTheorem.light_star3`). The bounds `3` and `4` are best possible (not formalized).
+
+**Madaras (2004), Theorem 1.3.** In the same setting, some face of length five shares an edge with a
+face of length at most six such that all vertices of both faces have degree at most nine
+(`MadarasTheorem.light_pair`).
 
 ## Planarity
 
@@ -111,5 +116,19 @@ theorem light_star3 [Nonempty V] (M : PlaneMap G) (hδ : ∀ v, 3 ≤ G.degree v
       G.degree x = 3 ∧ G.degree a = 3 ∧ G.degree b = 3 ∧ G.degree c ≤ 4 := by
   classical
   exact Madaras.light_star3 M.toLib hδ hF
+
+/-- **Madaras (2004), Theorem 1.3.** In every plane map of a finite simple graph of minimum degree
+at least three whose faces have length at least five, some face of length five shares an edge with
+a face of length at most six such that all vertices of both faces have degree at most nine: some
+dart `d` lies on a face of length five, its reverse lies on a face of length at most six, and the
+tails of all darts of both faces have degree at most nine. -/
+theorem light_pair [Nonempty V] (M : PlaneMap G) (hδ : ∀ v, 3 ≤ G.degree v)
+    (hF : ∀ (d : G.Dart) (k : ℕ), 0 < k → k ≤ 4 → ((M.rot * dartSymm G) ^ k) d ≠ d) :
+    ∃ d : G.Dart, ((M.rot * dartSymm G) ^ 5) d = d ∧
+      (∃ k : ℕ, 0 < k ∧ k ≤ 6 ∧ ((M.rot * dartSymm G) ^ k) d.symm = d.symm) ∧
+      (∀ k : ℕ, G.degree (((M.rot * dartSymm G) ^ k) d).fst ≤ 9) ∧
+      (∀ k : ℕ, G.degree (((M.rot * dartSymm G) ^ k) d.symm).fst ≤ 9) := by
+  classical
+  exact Madaras.light_pair M.toLib hδ hF
 
 end MadarasTheorem
